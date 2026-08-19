@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikita Banerjee | Cinematographer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo" onclick="switchTab('home')">
+      Nikita Banerjee<br><span>CINEMATOGRAPHER</span>
+    </div>
+
+    <!-- Mobile Hamburger Button -->
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Nav Links -->
+    <ul class="nav-links" id="nav-links">
+      <li onclick="switchTab('ads')">Ads / Commercial</li>
+      <li onclick="switchTab('narrative')">Narrative</li>
+      <li onclick="switchTab('contact')">Contact</li>
+      
+      <!-- Custom Theme Toggle Switch -->
+      <li>
+        <div class="theme-switch" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <div class="switch-slider"></div>
+          <!-- Sun Icon -->
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon -->
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Home / Showreel Section -->
+  <section id="home" class="tab-content single-page-tab active">
+    <div id="showreel-container" class="showreel-container">
+      <!-- Images injected via JS -->
+    </div>
+  </section>
+
+  <!-- Ads Section -->
+  <section id="ads" class="tab-content">
+    <div class="shorts-grid" id="shorts-grid"></div>
+    <div class="video-grid ads-video-grid" id="ads-grid"></div>
+  </section>
+
+  <!-- Narrative Section -->
+  <section id="narrative" class="tab-content">
+    <div class="toggle-container">
+      <button id="btn-dop" class="toggle-btn active" onclick="switchNarrative('dop')">DOP</button>
+      <button id="btn-2nd" class="toggle-btn" onclick="switchNarrative('second-unit')">2nd Unit DOP</button>
+    </div>
+    
+    <!-- Narrative Layout replaced with Slideshow Lists -->
+    <div class="slideshow-list" id="dop-grid"></div>
+    <div class="slideshow-list hidden" id="second-unit-grid"></div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="tab-content single-page-tab">
+    <div class="contact-card">
+      <img src="image/profile.jpeg" alt="Profile" class="contact-img">
+      <div class="contact-info">
+        <h2>Nikita Banerjee</h2>
+        <a href="tel:9903655042">Ph: 9903655042</a><br>
+        <a href="mailto:nikitabanerjee0097@gmail.com">nikitabanerjee0097@gmail.com</a><br>
+        
+        <a href="https://www.instagram.com/_nikita_banerjee_?igsh=MTRjajlyZXducWZ3OA==" target="_blank" class="insta-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ig-icon">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          _nikita_banerjee_
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
