@@ -27,13 +27,11 @@ const narrativeSecondUnitData = [
   {
     title: "Mitti Ek Nayi Pehchaan",
     ytLink: "https://www.youtube.com/watch?v=9eVnW29V6v0",
-    // Automatically creates an array of MITTI1.jpeg to MITTI11.jpeg
     images: Array.from({ length: 11 }, (_, i) => `MITTI${i + 1}.jpeg`)
   },
   {
     title: "Karate Girls",
     ytLink: "https://www.youtube.com/watch?v=uOtj-pOAdCU",
-    // Automatically creates an array of kg1.jpeg to kg15.jpeg
     images: Array.from({ length: 15 }, (_, i) => `kg${i + 1}.jpeg`)
   }
 ];
@@ -129,6 +127,7 @@ function renderSlideshows(containerId, dataArray) {
       linkEl.className = "slideshow-link";
       linkEl.href = item.ytLink;
       linkEl.target = "_blank";
+      linkEl.rel = "noopener noreferrer"; 
       linkEl.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path>
@@ -139,9 +138,11 @@ function renderSlideshows(containerId, dataArray) {
       infoContainer.appendChild(linkEl);
     }
 
-    // Slideshow Interactive Logic
+    // =====================================
+    // Slideshow Interactive Logic (Manual Only)
+    // =====================================
     let currentIndex = 0;
-    
+
     function goToSlide(i) {
       currentIndex = i;
       mainImg.src = `image/${item.images[currentIndex]}`;
@@ -153,17 +154,20 @@ function renderSlideshows(containerId, dataArray) {
       thumbElements[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
 
-    prevBtn.addEventListener('click', () => {
-      let newIndex = currentIndex - 1;
-      if (newIndex < 0) newIndex = item.images.length - 1;
-      goToSlide(newIndex);
-    });
-
-    nextBtn.addEventListener('click', () => {
+    function nextSlide() {
       let newIndex = currentIndex + 1;
       if (newIndex >= item.images.length) newIndex = 0;
       goToSlide(newIndex);
-    });
+    }
+
+    function prevSlide() {
+      let newIndex = currentIndex - 1;
+      if (newIndex < 0) newIndex = item.images.length - 1;
+      goToSlide(newIndex);
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
 
     wrapper.appendChild(mainContainer);
     wrapper.appendChild(thumbContainer);
@@ -212,12 +216,14 @@ function initShowreel() {
 
   const allImages = document.querySelectorAll('.showreel-img');
   let currentIndex = 0;
-
-  setInterval(() => {
-    allImages[currentIndex].classList.remove('active');
-    currentIndex = (currentIndex + 1) % allImages.length;
-    allImages[currentIndex].classList.add('active');
-  }, 3500);
+  
+  if (allImages.length > 1) {
+    setInterval(() => {
+      allImages[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % allImages.length;
+      allImages[currentIndex].classList.add('active');
+    }, 3500);
+  }
 }
 
 // ==========================================
@@ -280,7 +286,7 @@ const shortsAds = adsData.filter(ad => ad.isShort);
 renderVideos('shorts-grid', shortsAds);        
 renderVideos('ads-grid', standardAds);         
 
-// Render new Interactive Slideshows
+// Render Interactive Slideshows
 renderSlideshows('dop-grid', narrativeDopData);
 renderSlideshows('second-unit-grid', narrativeSecondUnitData); 
 
