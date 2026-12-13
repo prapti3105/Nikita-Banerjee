@@ -33,6 +33,11 @@ const narrativeSecondUnitData = [
     title: "Karate Girls",
     ytLink: "https://www.youtube.com/watch?v=uOtj-pOAdCU",
     images: Array.from({ length: 15 }, (_, i) => `kg${i + 1}.jpeg`)
+  },
+  {
+    title: "Goldmedal School Documentary",
+    ytLink: "https://www.youtube.com/watch?v=wyQv-eccuAw",
+    images: Array.from({ length: 3 }, (_, i) => `goldmedal${i + 1}.jpeg`)
   }
 ];
 
