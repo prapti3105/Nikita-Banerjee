@@ -20,6 +20,12 @@ const narrativeDopData = [
     title: "OUT OF PLACE - Hamara Movies",
     ytLink: null,
     images: ["dop1.jpeg", "dop2.jpeg", "dop3.jpeg", "dop4.jpeg", "dop5.jpeg"]
+  },
+  {
+    title: "Goldmedal School Documentary",
+    ytLink: "https://www.youtube.com/watch?v=wyQv-eccuAw",
+    linkText: "Watch Documentary on YouTube",
+    images: Array.from({ length: 3 }, (_, i) => `goldmedal${i + 1}.jpeg`)
   }
 ];
 
@@ -33,12 +39,6 @@ const narrativeSecondUnitData = [
     title: "Karate Girls",
     ytLink: "https://www.youtube.com/watch?v=uOtj-pOAdCU",
     images: Array.from({ length: 15 }, (_, i) => `kg${i + 1}.jpeg`)
-  },
-  {
-    title: "Goldmedal School Documentary",
-    ytLink: "https://www.youtube.com/watch?v=wyQv-eccuAw",
-    linkText: "Watch Documentary on YouTube",
-    images: Array.from({ length: 3 }, (_, i) => `goldmedal${i + 1}.jpeg`)
   }
 ];
 
