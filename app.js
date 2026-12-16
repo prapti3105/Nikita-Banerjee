@@ -207,33 +207,7 @@ function initLazyLoading() {
 }
 
 // ==========================================
-// 5. HOMEPAGE SHOWREEL CYCLER
-// ==========================================
-function initShowreel() {
-  const container = document.getElementById('showreel-container');
-  const images = ["homepage2.jpeg"];
-  
-  images.forEach((imgName, index) => {
-    const imgElement = document.createElement('img');
-    imgElement.src = `image/${imgName}`;
-    imgElement.className = index === 0 ? "showreel-img active" : "showreel-img";
-    container.appendChild(imgElement);
-  });
-
-  const allImages = document.querySelectorAll('.showreel-img');
-  let currentIndex = 0;
-  
-  if (allImages.length > 1) {
-    setInterval(() => {
-      allImages[currentIndex].classList.remove('active');
-      currentIndex = (currentIndex + 1) % allImages.length;
-      allImages[currentIndex].classList.add('active');
-    }, 3500);
-  }
-}
-
-// ==========================================
-// 6. THEME, MENU & TAB LOGIC
+// 5. THEME, MENU & TAB LOGIC
 // ==========================================
 
 function toggleTheme() {
@@ -284,17 +258,30 @@ function switchNarrative(section) {
 }
 
 // ==========================================
-// 7. START THE APP ON LOAD
+// 6. START THE APP ON LOAD (Hero First, Tabs in Background)
 // ==========================================
-const standardAds = adsData.filter(ad => !ad.isShort);
-const shortsAds = adsData.filter(ad => ad.isShort);
+let backgroundLoaded = false;
 
-renderVideos('shorts-grid', shortsAds);        
-renderVideos('ads-grid', standardAds);         
+function loadBackgroundTabs() {
+  if (backgroundLoaded) return;
+  backgroundLoaded = true;
 
-// Render Interactive Slideshows
-renderSlideshows('dop-grid', narrativeDopData);
-renderSlideshows('second-unit-grid', narrativeSecondUnitData); 
+  const standardAds = adsData.filter(ad => !ad.isShort);
+  const shortsAds = adsData.filter(ad => ad.isShort);
 
-initLazyLoading();
-initShowreel();
+  renderVideos('shorts-grid', shortsAds);
+  renderVideos('ads-grid', standardAds);
+
+  renderSlideshows('dop-grid', narrativeDopData);
+  renderSlideshows('second-unit-grid', narrativeSecondUnitData);
+
+  initLazyLoading();
+}
+
+const heroImg = document.getElementById('hero-img');
+if (heroImg && !heroImg.complete) {
+  heroImg.addEventListener('load', loadBackgroundTabs, { once: true });
+  heroImg.addEventListener('error', loadBackgroundTabs, { once: true });
+} else {
+  loadBackgroundTabs();
+}

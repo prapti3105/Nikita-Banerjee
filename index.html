@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nikita Banerjee | Cinematographer</title>
+  <link rel="preload" as="image" href="image/homepage2.webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -56,7 +57,7 @@
   <!-- Home / Showreel Section -->
   <section id="home" class="tab-content single-page-tab active">
     <div id="showreel-container" class="showreel-container">
-      <!-- Images injected via JS -->
+      <img id="hero-img" src="image/homepage2.webp" alt="Nikita Banerjee Showreel" class="showreel-img active" fetchpriority="high" decoding="async">
     </div>
   </section>
 
@@ -81,7 +82,7 @@
   <!-- Contact Section -->
   <section id="contact" class="tab-content single-page-tab">
     <div class="contact-card">
-      <img src="image/profile.jpeg" alt="Profile" class="contact-img">
+      <img src="image/profile.jpeg" alt="Profile" class="contact-img" loading="lazy">
       <div class="contact-info">
         <h2>Nikita Banerjee</h2>
         <a href="tel:9903655042">Ph: 9903655042</a><br>
